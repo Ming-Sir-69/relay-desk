@@ -1,0 +1,52 @@
+{
+  "policies": {
+    "POL-BILL-01": {
+      "title": "Duplicate payment checks",
+      "excerpt": "Compare captured payments with pending authorizations. Explain a pending authorization if only one payment was captured. Send multiple captures or a missing ledger to Billing Operations for verification before discussing a refund."
+    },
+    "POL-TECH-01": {
+      "title": "Technical investigation",
+      "excerpt": "Ask for the error text, occurrence time, and steps to reproduce. Request redacted diagnostic details and verify the outcome before confirming a fix."
+    },
+    "POL-ACCOUNT-01": {
+      "title": "Account request verification",
+      "excerpt": "Verify the requester and intended account before recommending account changes. Never request passwords, authentication codes, or sensitive account details."
+    },
+    "POL-INTAKE-01": {
+      "title": "Unclear requests",
+      "excerpt": "Route ambiguous requests to the support desk and ask what the customer was trying to do and what happened."
+    },
+    "POL-RISK-01": {
+      "title": "Payment and account risk",
+      "excerpt": "Escalate suspected fraud, disputes, and compromised accounts for specialist verification. Avoid promising refunds or requesting credentials."
+    },
+    "POL-CLOSE-01": {
+      "title": "Closing a case",
+      "excerpt": "Summarize verified facts and the next step. If the outcome remains unverified or a reviewer rejected the recommendation, flag the case for manual closure review."
+    },
+    "POL-REOPEN-01": {
+      "title": "Reopened cases",
+      "excerpt": "Ask what issue remains and route the case to an operator for a fresh check before confirming a resolution."
+    }
+  },
+  "billing": {
+    "INV-DEMO-1042": {
+      "id": "BILL-1042",
+      "currency": "USD",
+      "amountCents": 4900,
+      "payments": [
+        {"id": "PAY-DEMO-1042-A", "status": "captured"},
+        {"id": "PAY-DEMO-1042-B", "status": "pending"}
+      ]
+    },
+    "INV-DEMO-1043": {
+      "id": "BILL-1043",
+      "currency": "USD",
+      "amountCents": 4900,
+      "payments": [
+        {"id": "PAY-DEMO-1043-A", "status": "captured"},
+        {"id": "PAY-DEMO-1043-B", "status": "captured"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,128 @@
+billing	The February invoice shows the same subscription fee two times. Can you remove the duplicate charge?
+billing	Our card was debited twice for one renewal. Please reverse the extra payment.
+billing	I paid the outstanding balance but the receipt is missing from the billing portal.
+billing	Where can I download an itemized invoice for our finance team?
+billing	Send a copy of the tax invoice with our company registration number included.
+billing	The invoice still uses our previous mailing address for billing. Please correct the address before the next cycle.
+billing	Please update the VAT number on the latest invoice and send a revised copy.
+billing	The credit did not appear after you accepted my refund request.
+billing	I cancelled during the trial but the monthly charge still appeared on my statement.
+billing	We were charged for ten seats although only five are on the paid plan.
+billing	Can you explain why our renewal cost is higher than the quoted price?
+billing	My coupon was accepted at checkout, but the discount is absent from the final receipt.
+billing	The payment failed because our card expired. How do I update the payment method?
+billing	Do you accept wire transfers instead of credit cards for annual subscriptions?
+billing	The invoice currency switched from euros to dollars. Can this payment be reversed?
+billing	I cannot match this transaction on our bank statement to any invoice.
+billing	Please confirm the total we owe and when the balance is due.
+billing	Could you split the invoice for these two departments and send separate receipts?
+billing	We downgraded to the basic plan and expected a prorated credit on the bill.
+billing	I was billed for a service I never ordered. Can you check the transaction?
+billing	When will the refund reach my original payment method?
+billing	The annual plan renewed unexpectedly. I want the charge refunded.
+billing	The pricing page lists a lower subscription rate than the amount on my bill.
+billing	The last two card charges are different amounts even though our plan stayed the same.
+billing	We need to replace the payment card on file before our monthly renewal.
+billing	Has our bank transfer cleared? The invoice is currently marked unpaid.
+billing	Can our finance contact receive invoices and payment receipts by email?
+billing	The payment portal shows my card was declined, but the transaction is pending at my bank.
+billing	Please remove sales tax from the invoice using the exemption certificate we provided.
+billing	Why did you bill me another month after cancellation? I'd like a refund.
+billing	The billing address on our receipt needs the suite number. The correct suite is already in the company account.
+billing	Our office moved, so future invoices should use the updated billing address stored in the customer portal.
+billing	The primary account contact has changed. Can payable notices go to the new billing email?
+billing	We changed the company address in our profile, but the printed tax receipt still shows the old billing address.
+billing	Please make the replacement card the default payment option for all invoices issued to this corporate account.
+
+technical	The reports page crashes when I export a full year of activity as CSV.
+technical	Our dashboard keeps spinning and never finishes loading on Chrome.
+technical	The app hangs after I open a project with hundreds of rows.
+technical	Uploading a PDF returns an internal server error every time.
+technical	I get a blank screen after installing the latest desktop update.
+technical	Large attachments cause the uploader to time out before it finishes.
+technical	The scheduled sync stopped running and the status page shows a connection error.
+technical	The integration returns a timeout when our webhook sends a batch of events.
+technical	Exported spreadsheets contain empty columns that are filled in on the dashboard.
+technical	Search freezes whenever I type a second word into the filter box.
+technical	The mobile app quits as soon as I try to open an attachment.
+technical	A white page appears when I change tabs in the browser version.
+technical	The API returns a server error when the payload contains accented characters.
+technical	Data from our integration is being duplicated during synchronization.
+technical	The graphs are never rendered after switching the date filter to last month.
+technical	The preview spins indefinitely after I upload a large image.
+technical	The Android application is very slow and frequently closes without warning.
+technical	Several buttons overlap the table on a small screen and cannot be clicked.
+technical	The download starts but produces a corrupted archive which cannot be unzipped.
+technical	The browser shows an endless loading indicator when I open the activity panel.
+technical	The interface stops responding after I click save on a large record.
+technical	The import fails with an error on the same row in every CSV file we try.
+technical	Changes made on the desktop app fail to sync to the tablet.
+technical	A folder disappears from the sidebar every time I refresh the page.
+technical	Our scheduled data export is stalled and the generated files are incomplete.
+technical	Please investigate why the graph flickers when I resize the browser window.
+technical	We get intermittent gateway errors when the integration retrieves larger records.
+technical	The product returns a broken download link after building a report.
+technical	The local installer exits without completing setup after the progress bar fills.
+technical	The Safari view stops scrolling when the detail panel is open.
+
+account	I no longer have access to my recovery email and cannot reset my password.
+account	Please transfer ownership of the workspace to our new administrator.
+account	A teammate invitation was sent to the wrong address. Can I resend it?
+account	How can I remove an ex-employee from the member list and revoke access?
+account	I need to change the email address used to sign in to my profile.
+account	The password reset link says it expired before I could use it.
+account	I lost the phone that receives my two-factor authentication codes.
+account	Our administrator has left the company and nobody can manage member permissions now.
+account	I accepted an invitation but cannot see the shared team workspace.
+account	Please grant editor permissions to a teammate who currently has view-only access.
+account	Could you unlock my account after several unsuccessful login attempts?
+account	We need help setting up single sign-on for all company users.
+account	How do I deactivate my profile and remove my personal contact details?
+account	The verification message never reached the inbox for my new email address.
+account	I can sign in, but my membership is listed under an old email alias.
+account	I want to switch a collaborator from administrator to a viewer role.
+account	Please enable two-step verification on my account and generate recovery codes.
+account	Can I merge duplicate user profiles registered with different email addresses?
+account	I have changed my surname. Please tell me where to edit my account profile.
+account	How can I force a sign-out on a laptop I no longer use?
+account	A new person needs an invitation to our team with limited permissions.
+account	The company changed its email domain. Can we migrate our login addresses?
+account	I can't log in because I forgot which email I registered with.
+account	The workspace owner needs to appoint another administrator who can invite members.
+account	Which settings control who can manage users or send team invitations?
+account	I lost the backup codes for my authenticator and need to recover access.
+account	Please help me change my account password and revoke existing login sessions.
+account	My colleague's invite says it was already used. How can we issue a fresh invitation?
+account	Our guest can no longer enter the workspace after we changed member roles.
+account	My login is blocked because my authentication code isn't accepted.
+
+other	Will your office be open next Friday and what are the holiday support hours?
+other	I am checking on delivery for a package which was due yesterday.
+other	Please forward this thank-you note to the helpful person I spoke with last week.
+other	Would your team like to speak at our design meetup in October?
+other	Can you tell me the dimensions and materials of the hardware stand?
+other	The confirmation lists two of three items I ordered. Is the remaining item on backorder?
+other	Our parcel arrived with a cracked case and damaged cardboard packaging.
+other	I'd like to submit a feature suggestion for adding a calendar view.
+other	Are there any open internships or entry-level positions at your company?
+other	Is there a tutorial or live class for getting started with your products?
+other	Please let me know where I can send our partnership proposal.
+other	Can we move the demonstration call to Wednesday?
+other	Do you have a roadmap or release schedule I can read?
+other	Is any training available for people new to the workspace?
+other	I need the mailing address for shipping back a damaged item.
+other	Good morning, testing whether this form reaches anyone.
+other	Could you send me a link to your public help center?
+other	I'm following up but don't have a description of the problem yet.
+other	There is a problem, please contact me. I don't have more details.
+other	Everything looks good. Thanks for getting back to me.
+other	I would like you to consider adding an alternate color scheme in a future release.
+other	Can I order a replacement part for a broken mounting bracket?
+other	Where can I find a brochure for your products?
+other	Your newsletter is helpful. I liked the latest interview.
+other	Please share the details for your webinar and the list of speakers.
+other	We have a question that will require speaking with someone.
+other	Can we get a packing list before our shipment arrives?
+other	I have submitted the material you requested. Please review and advise.
+other	The item in the box is the wrong color from the one I selected.
+other	We're planning an event and would like to invite your team to participate.

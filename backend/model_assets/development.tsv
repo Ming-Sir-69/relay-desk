@@ -1,0 +1,29 @@
+billing	Refund status	You agreed to reimburse my card four business days ago and nothing is visible at the bank.
+billing	Payment method update	Our current corporate credit card will stop working at the end of the month.
+billing	Check my latest invoice	The amount due includes a seat that I already removed from the paid plan.
+billing	Incorrect billing details	The finance contact is asking for a corrected tax number on the receipt.
+billing	Why was I billed?	We opted out of renewal yet your subscription amount appeared on the card.
+billing	Duplicate card charge	I settled the bill once and two matching withdrawals appeared the same morning.
+technical	CSV file never arrives	The export job gets stuck near the end when I choose every region at once.
+technical	Search becomes unresponsive	Typing more than a few letters makes the filter box stop taking input.
+technical	PDF uploads get cut off	Sending several attachments in the browser consistently hits a timeout.
+technical	Synchronization stopped	The data connector has not imported anything since yesterday and displays an error.
+technical	App closes automatically	Opening the project drawer makes the desktop program crash.
+technical	Blank graphs	The dashboard stopped showing any lines after the latest update.
+account	Can I recover access?	My two-factor device is gone and the backup codes were stored on it.
+account	Join a team	My coworker could not accept his workspace invitation before the link expired.
+account	Old company mailbox	I can access my profile but need to replace the email used to log in.
+account	Appoint a new admin	The workspace owner has left and the incoming manager needs permission to manage people.
+account	Password link	The reset button sends me an expired link even on the first try.
+account	Keep only read access	Could you change this invited user's membership to viewer?
+other	Hello there	I'll send the details tomorrow if I still need a hand.
+other	Speaker invitation	Please join a conference panel if you're free in September.
+other	Where's the box?	The courier left a missed-delivery notice this morning.
+other	General question	I have no details yet. Could someone get in touch?
+other	Unrelated phrase	A heron glides over the lake when the weather is still.
+other	Two unrelated issues	My password reset link expired, and the duplicate payment for our renewal needs a refund.
+other	Please help	The numbers are strange.
+other	Workshop hours	How long does your Saturday beginner workshop run?
+other	Two separate requests	A password reset link expired and I'd also like a refund for two identical invoice charges.
+other	Two problems requiring different teams	CSV exports fail with a server error. Separately I lost the device that creates my two-factor authentication codes.
+other	Unrelated mention of billing	I found your graphic of a duck with a bright yellow bill. Who drew it?

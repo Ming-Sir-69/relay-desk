@@ -1,0 +1,36 @@
+billing	Need proof for expenses	Can you send a receipt for the card payment from the first week of April?
+billing	Unexpected fees	The annual subscription invoice includes a surcharge for additional seats. We never added anyone to the plan.
+billing	Credit got applied incorrectly	Part of the refund was posted to a different card than the original charge.
+billing	Duplicate amount showing	One renewal generated two entries on my bank statement. Please cancel the second transaction.
+billing	Correct legal entity on paperwork	Could the last tax invoice be reprinted using our subsidiary as the billing contact?
+billing	Move to a different payment card	We closed the corporate credit card account and should switch the payment method before renewal.
+billing	Plan change needs review	The basic subscription should start in May. Why does my April bill include the rate for the higher plan?
+billing	How much will I owe?	I want to confirm when the next renewal is due and what amount will be taken.
+technical	Activity import ends early	The CSV upload returns an error before the last thousand records are added to our workspace.
+technical	Report generation spins forever	Requesting a full history leaves the browser on a loading screen. Exporting a single week works.
+technical	Slow after updating client	Scrolling through a large project on the desktop app now freezes the entire window.
+technical	Missing values after download	The chart on screen is fine but the exported spreadsheet has blank cells where it should contain totals.
+technical	Compact viewport usability	The page controls overlap when viewed on a phone and block clicks on the table.
+technical	Can't attach an image	Selecting a high-resolution graphic causes an upload timeout in Safari.
+technical	Hook retries every minute	The data integration returns a server error and the sync process never finishes.
+technical	Archive opens empty	The ZIP download comes back with no files even though the export job shows a completed status.
+account	No way to authenticate	My phone was wiped and I have neither the two-factor code generator nor the printed recovery codes.
+account	Remove former staff	My old teammate still has editor access to the workspace. Can I revoke their membership?
+account	New lead needs rights	Please move workspace ownership from our retiring administrator to the replacement colleague.
+account	Can't join existing team	The invitation reached my secondary email, which is different from the address I use to sign in.
+account	Personal details out of date	My account profile is displaying my previous surname and an old contact email.
+account	Old reset link keeps arriving	The password recovery email contains a link that has already expired when I click it.
+account	Separate logins for the same person	I mistakenly registered two email aliases and now have duplicate profiles. Can you merge them?
+account	Suspicious session	I can still log in. How do I change my password and kick my old laptop out of the account?
+other	Can you take a look?	Not sure which option I'm supposed to choose. I can send a more specific description on Monday.
+other	Product color suggestion	Would you consider offering the enclosure in forest green?
+other	Package arrived with damage	The shipping box was crushed and one mounting bracket has a dent.
+other	Demo schedule	Could we move our call to Thursday afternoon? I have a meeting at the original time.
+other	Feedback for the writer	The latest article on garden design made me smile. Please pass along my thanks.
+other	A plain description	The first frost left a thin silver coating on the bag of apples outside.
+other	Cloudy subject	?
+other	Service hours in another language	请问春节时服务台哪天开门？
+other	Billing and account follow-up	Our subscription shows a duplicate charge on the invoice. I also need to reset the account password because the recovery email is gone.
+other	Two issues to route	My card was billed twice for the renewal. Exporting the monthly report also fails with an internal server error.
+other	Invite to speak	We are organizing a community event and hope to invite your team for a short presentation.
+other	Different meaning of member	I'm looking for a member of your choir who sang at the river festival.
