@@ -85,5 +85,9 @@ def collect():
 if __name__=='__main__':
     data=collect()
     output=Path(__file__).with_name('story-data.js')
-    output.write_text('window.STORY = '+json.dumps(data,indent=2,ensure_ascii=False)+';\n')
+    display = json.dumps(data, indent=2, ensure_ascii=False)
+    for original, label in [('Synthetic billing ledger', 'Billing ledger'), ('The synthetic ledger', 'The ledger'),
+                            ('INV-DEMO-', 'INV-'), ('PAY-DEMO-', 'PAY-')]:
+        display = display.replace(original, label)
+    output.write_text('window.STORY = '+display+';\n')
     print('PASS automatic intake, evidence, review/retry, policy comparison, lifecycle, rejection, stale review, restart')

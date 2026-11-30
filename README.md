@@ -4,7 +4,7 @@ A local support desk that turns a ticket into a reviewable decision. Relay Desk 
 
 ![Relay Desk billing review on desktop](evidence/automation/desktop.png)
 
-[Watch the 44-second portfolio film](https://github.com/Ming-Sir-69/relay-desk/releases/download/v1.2.0/Relay-Desk-Edit-03.mp4) · [Read the case study](CASE-STUDY.md) · [View the mobile interface](evidence/automation/mobile.png)
+[Watch the 46-second portfolio film](https://github.com/Ming-Sir-69/relay-desk/releases/download/v1.2.1/Relay-Desk-08.mp4) · [Read the case study](CASE-STUDY.md) · [View the mobile interface](evidence/automation/mobile.png)
 
 ## Run locally
 
@@ -54,4 +54,4 @@ Browser tests launch a private server and temporary SQLite database. On macOS th
 
 ## License and credits
 
-The project code is available under the [MIT License](LICENSE). The personal signature and EM brand artwork identify the author. The score uses CC0 samples from the [Versilian Community Sample Library](https://github.com/sgossner/VCSL). The [sample license](motion-automation/audio/edition-03/samples/VCSL-LICENSE) is included.
+The project code is available under the [MIT License](LICENSE). The personal signature and EM brand artwork identify the author. The current film features CC0 recordings by Kevin Boucher and BenjaminNelan. See the [music credits and reproduction instructions](motion-automation/README.md).

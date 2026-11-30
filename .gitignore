@@ -26,3 +26,6 @@ __pycache__/
 !/motion-automation/audio/edition-03/samples/
 /motion-automation/audio/edition-03/samples/*
 !/motion-automation/audio/edition-03/samples/VCSL-LICENSE
+
+!/motion-automation/audio/edition-08/
+/motion-automation/audio/edition-08/*.wav

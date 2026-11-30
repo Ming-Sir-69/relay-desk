@@ -53,8 +53,6 @@ h1, h2, h3, p { margin: 0; }
 .wordmark b { padding: .1em .3em .03em; border-radius: .15em; background: var(--ink); color: var(--paper); font-weight: 600; }
 #mastWord { font-size: 38px; }
 #mastEm { height: 40px; padding-left: 18px; border-left: 2px solid var(--rule-strong); box-sizing: content-box; }
-#mastDemo { position: absolute; right: 50px; top: 56px; font: 700 20px/1.5 var(--mono); letter-spacing: .06em; color: var(--ink-2);
-  border: 2px solid var(--ink-3); border-radius: 5px; padding: 0 10px; }
 .hl { position: absolute; left: 50px; right: 50px; top: 136px; }
 .hl .caps { display: block; margin-bottom: 12px; font-size: 24px; }
 .hl h1 { font-size: 64px; line-height: 1.1; letter-spacing: -.025em; font-weight: 700; }
@@ -300,7 +298,6 @@ mark.sig { background: transparent; color: inherit; border-radius: 4px; padding:
         <div class="eitem" id="ei1"><svg class="door" width="40" height="48"><use href="#dOpen" class="io"/><use href="#dDone" class="id"/></svg>Evidence-linked drafts</div>
         <div class="eitem" id="ei2"><svg class="door" width="40" height="48"><use href="#dOpen" class="io"/><use href="#dDone" class="id"/></svg>Human review, audit trail</div>
       </div>
-      <div class="enote" id="eNote"><b>FICTIONAL DEMO</b>synthetic data · no emails sent</div>
     </div>
     <svg class="abs door" id="flyDoor" width="36" height="43.2"><use href="#dDone"/></svg>
   </div>
@@ -309,7 +306,6 @@ mark.sig { background: transparent; color: inherit; border-radius: 4px; padding:
   <div id="bandTop"></div>
   <div id="bandBot"></div>
   <div id="mast"><span class="wordmark" id="mastWord">Relay <b>Desk</b></span><img id="mastEm" src="../frontend/public/brand/em-door.svg" alt=""></div>
-  <div id="mastDemo">FICTIONAL DEMO</div>
   <div id="hls"></div>
   <div class="hl" id="q"><span class="caps" id="qKick"></span><h1 id="qText"></h1></div>
   <div id="qfrom"></div>
@@ -323,6 +319,7 @@ mark.sig { background: transparent; color: inherit; border-radius: 4px; padding:
 </div>
 
 <script>
+const pairedCut = new URLSearchParams(location.search).has('paired');
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, p) => a + (b - a) * p;
@@ -430,7 +427,7 @@ function build() {
   $('polFull').innerHTML = `<div class="cardhead"><span class="caps">Policy</span><span class="idchip">${esc(POL.id || DASH)}</span></div>
     <h3>${esc(POL.title || DASH)}</h3><p class="excerpt" id="polText">${hitSentence(POL.excerpt, REC.action)}</p><div class="src">${esc(POL.source || '')}</div>`;
   $('polChip').innerHTML = `<span class="caps" style="font-size:18px">Policy</span>${esc(POL.id || DASH)}`;
-  $('ledFull').innerHTML = `<div class="cardhead"><span class="caps">Billing record · synthetic</span><span class="idchip">${esc(LED.id || DASH)}</span></div>
+  $('ledFull').innerHTML = `<div class="cardhead"><span class="caps">Billing record</span><span class="idchip">${esc(LED.id || DASH)}</span></div>
     <h3>${esc(LED.title || DASH)}</h3>
     ${payments.length ? payments.map((p, i) => `<div class="pay"><span class="pid">${esc(p.id)}</span><span class="amt">${esc(p.amount)}</span><span class="pstat pstat--${esc(p.status)}" data-i="${i}">${esc(p.status)}</span></div>`).join('')
       : `<p class="excerpt">${esc(LED.excerpt || DASH)}</p>`}
@@ -606,7 +603,23 @@ function touch(t, k) {
 const toScreen = (c, x, y) => ({ x: (x - 540) * c.z + 540, y: (y - c.fy) * c.z + 960 });
 
 /* ---------- frame ---------- */
-function render(t) {
+// Screen time and original scene time. Reserve reading time after each reveal.
+const editPoints = [
+  [0, 0], [1.49, 2.20], [3.35, 4], [5.95, 6.55], [8.2, 9.3], [10.3, 11.5],
+  [12.27, 14.0], [13.16, 14.70], [17.05, 14.96], [17.73, 15.7],
+  [19.45, 18.6], [21.65, 21.3], [25.1, 25.0], [26.18, 25.72],
+  [28.65, 26.86], [29.05, 27.25], [33.9, 33.0], [39.65, 39.5],
+  [40.58, 40.2], [41.45, 40.78], [42.2, 41.42], [42.72, 42.32], [46, 44]
+];
+function sceneTime(seconds) {
+  const i = editPoints.findIndex(([screen]) => screen >= seconds);
+  if (i < 0) return 44;
+  if (i === 0) return 0;
+  const [a, from] = editPoints[i - 1], [b, to] = editPoints[i];
+  return lerp(from, to, (seconds - a) / (b - a));
+}
+function render(seconds) {
+  const t = sceneTime(seconds);
   if (!M) measure();
   const cam = camAt(t);
   $('cam').style.transform = `translate(540px, 960px) scale(${cam.z}) translate(-540px, ${-cam.fy}px)`;
@@ -639,7 +652,6 @@ function render(t) {
   $('mast').style.display = mastOn ? '' : 'none';
   $('mast').style.opacity = 1 - seg(t, 39.3, 39.6);
   $('mastEm').style.opacity = seg(t, 4.6, 5.0);
-  $('mastDemo').style.opacity = seg(t, 4.6, 5.0) * (1 - seg(t, 39.3, 39.6));
 
   /* headlines */
   window.HEADS.forEach((h, i) => {
@@ -651,6 +663,17 @@ function render(t) {
     el.style.opacity = Math.min(inP, 1 - outP);
     el.style.transform = `translateY(${(1 - inP) * 34 - outP * 30}px)`;
   });
+
+  const ledgerFocus = seg(seconds, 12.48, 13.05) * (1 - seg(seconds, 17.04, 17.67));
+  const taskFocus = seg(seconds, 25.45, 25.94) * (1 - seg(seconds, 28.55, 29.05));
+  $('polText').style.opacity = 1 - .6 * ledgerFocus;
+  $('dText').style.opacity = 1 - .59 * taskFocus;
+  $('hl1').querySelector('h1').textContent = seconds >= (pairedCut ? 14.48 : 14.80)
+    ? 'Only one payment went through.' : 'It checks the policy and the ledger.';
+  $('hl4').querySelector('h1').textContent = seconds >= 26.18
+    ? 'Approval creates an internal task.' : 'A person decides. No email is sent.';
+  $('verdict').style.backgroundColor = 'rgba(246,197,85,' + (.47 * ledgerFocus) + ')';
+  $('verdict').style.paddingLeft = '14px';
 
   /* stage rail */
   const ACT = [6.55, 9.3, 15.0, 18.6, 21.5], DONE = [8.0, 14.0, 18.0, 21.2, 25.0];
@@ -786,20 +809,22 @@ function render(t) {
     el.style.background = evToChip > .5 ? 'var(--slip)' : 'var(--sheet)';
     el.style.borderRadius = lerp(10, 6, evToChip) + 'px';
   });
+  $('polFull').style.opacity = (1 - .52 * ledgerFocus) * (1 - seg(evToChip, 0, .5));
   const hit = document.querySelector('#polText .hit');
   if (hit) {
     const p = seg(t, 11.5, 11.85);
     hit.style.background = `linear-gradient(90deg, rgba(246,197,85,.75) ${p * 100}%, transparent ${p * 100}%)`;
   }
   document.querySelectorAll('#ledFull .pstat').forEach(el => {
-    const i = +el.dataset.i, at = 14.0 + i * .14;
-    const p = seg(t, at - .12, at + .06);
-    el.style.opacity = Math.min(1, p * 3);
-    el.style.transform = `rotate(${i ? 3 : -3}deg) scale(${p < 1 ? lerp(1.8, 1, eIn(p)) : 1 + .06 * bump(t, at + .06, at + .26)})`;
+    const second = Number(el.dataset.i) === 1;
+    const at = pairedCut ? (second ? 13.22 : 12.44) : (second ? 13.06 : 12.52);
+    const arrival = eOut(seg(seconds, at - .15, at + .05));
+    el.style.opacity = arrival;
+    el.style.transform = 'translateY(' + (1 - arrival) * 6 + 'px)';
   });
   const vd = $('verdict');
-  vd.style.opacity = eOut(seg(t, 14.35, 14.7));
-  vd.style.transform = `translateY(${(1 - eOut(seg(t, 14.35, 14.7))) * 18}px)`;
+  vd.style.opacity = eOut(seg(seconds,pairedCut ? 14.27 : 14.59,pairedCut ? 14.49 : 14.81)) * (1 - seg(evToChip,0,.5));
+  vd.style.transform = `translateY(${(1 - eOut(seg(seconds,pairedCut ? 14.27 : 14.59,pairedCut ? 14.49 : 14.81))) * 18}px)`;
 
   /* 15–21 · recommendation, risk route, draft */
   const rec = $('rec');
@@ -861,6 +886,7 @@ function render(t) {
   const nn = Math.round(note.length * seg(t, 22.1, 24.2));
   $('rNote').innerHTML = nn > 0 ? `<span>${esc(note.slice(0, nn))}</span>${t < 24.5 && Math.floor(t * 4) % 2 === 0 ? '<span class="caret"></span>' : ''}` : `<span class="ph">Add a review note</span>`;
   $('rNote').style.borderColor = t > 21.9 && t < 24.4 ? 'var(--ink)' : 'var(--rule-strong)';
+  $('task').style.borderColor = taskFocus > .2 ? 'var(--amber-edge)' : '';
   const approvedAt = 25.0;
   const st = (RVL.review || {}).status;
   $('rState').textContent = t < approvedAt ? 'Pending' : `${cap(st)} · ${(RVL.review || {}).actor || ''}`;
@@ -960,7 +986,6 @@ function render(t) {
       const l = seg(t, a + .15, a + .35);
       el.querySelector('.io').style.opacity = 1 - l; el.querySelector('.id').style.opacity = l;
     });
-    show($('eNote'), 41.95);
   } else end.style.display = 'none';
 }
 

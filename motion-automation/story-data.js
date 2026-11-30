@@ -127,9 +127,9 @@ window.STORY = {
         {
           "id": "BILL-1042",
           "kind": "billing_fact",
-          "title": "Payment ledger · INV-DEMO-1042",
-          "source": "Synthetic billing ledger / INV-DEMO-1042",
-          "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+          "title": "Payment ledger · INV-1042",
+          "source": "Billing ledger / INV-1042",
+          "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
         }
       ],
       "recommendation": {
@@ -142,9 +142,9 @@ window.STORY = {
         "outcome": "suggested_action",
         "risk": "low",
         "action": "Explain the pending authorization",
-        "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+        "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
       },
-      "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+      "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
       "review": {
         "status": "pending",
         "at": null,
@@ -165,7 +165,7 @@ window.STORY = {
         {
           "key": "decision",
           "label": "Apply policy",
-          "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
         {
           "key": "draft",
@@ -209,9 +209,9 @@ window.STORY = {
           {
             "id": "BILL-1042",
             "kind": "billing_fact",
-            "title": "Payment ledger · INV-DEMO-1042",
-            "source": "Synthetic billing ledger / INV-DEMO-1042",
-            "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+            "title": "Payment ledger · INV-1042",
+            "source": "Billing ledger / INV-1042",
+            "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
           }
         ],
         "recommendation": {
@@ -224,9 +224,9 @@ window.STORY = {
           "outcome": "suggested_action",
           "risk": "low",
           "action": "Explain the pending authorization",
-          "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
-        "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+        "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
         "review": {
           "status": "pending",
           "at": null,
@@ -247,7 +247,7 @@ window.STORY = {
           {
             "key": "decision",
             "label": "Apply policy",
-            "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+            "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
           },
           {
             "key": "draft",
@@ -296,9 +296,9 @@ window.STORY = {
         {
           "id": "BILL-1042",
           "kind": "billing_fact",
-          "title": "Payment ledger · INV-DEMO-1042",
-          "source": "Synthetic billing ledger / INV-DEMO-1042",
-          "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+          "title": "Payment ledger · INV-1042",
+          "source": "Billing ledger / INV-1042",
+          "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
         }
       ],
       "recommendation": {
@@ -311,9 +311,9 @@ window.STORY = {
         "outcome": "suggested_action",
         "risk": "low",
         "action": "Explain the pending authorization",
-        "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+        "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
       },
-      "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+      "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
       "review": {
         "status": "approved",
         "at": "2026-11-29T13:18:20.702Z",
@@ -334,7 +334,7 @@ window.STORY = {
         {
           "key": "decision",
           "label": "Apply policy",
-          "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
         {
           "key": "draft",
@@ -378,9 +378,9 @@ window.STORY = {
           {
             "id": "BILL-1042",
             "kind": "billing_fact",
-            "title": "Payment ledger · INV-DEMO-1042",
-            "source": "Synthetic billing ledger / INV-DEMO-1042",
-            "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+            "title": "Payment ledger · INV-1042",
+            "source": "Billing ledger / INV-1042",
+            "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
           }
         ],
         "recommendation": {
@@ -393,9 +393,9 @@ window.STORY = {
           "outcome": "suggested_action",
           "risk": "low",
           "action": "Explain the pending authorization",
-          "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
-        "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+        "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
         "review": {
           "status": "approved",
           "at": "2026-11-29T13:18:20.702Z",
@@ -416,7 +416,7 @@ window.STORY = {
           {
             "key": "decision",
             "label": "Apply policy",
-            "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+            "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
           },
           {
             "key": "draft",
@@ -443,7 +443,7 @@ window.STORY = {
         "statusReason": "Operator approved the recommendation.",
         "payload": {
           "action": "Explain the pending authorization",
-          "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice.",
+          "reason": "The ledger records one captured payment and one pending authorization for the same invoice.",
           "evidenceIds": [
             "POL-BILL-01",
             "BILL-1042"
@@ -470,9 +470,9 @@ window.STORY = {
         "outcome": "suggested_action",
         "risk": "low",
         "action": "Explain the pending authorization",
-        "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+        "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
       },
-      "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport"
+      "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport"
     },
     "candidate": {
       "recommendation": {
@@ -537,9 +537,9 @@ window.STORY = {
         {
           "id": "BILL-1042",
           "kind": "billing_fact",
-          "title": "Payment ledger · INV-DEMO-1042",
-          "source": "Synthetic billing ledger / INV-DEMO-1042",
-          "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+          "title": "Payment ledger · INV-1042",
+          "source": "Billing ledger / INV-1042",
+          "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
         }
       ],
       "recommendation": {
@@ -553,9 +553,9 @@ window.STORY = {
         "outcome": "suggested_action",
         "risk": "low",
         "action": "Summarize the verified payment findings",
-        "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+        "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
       },
-      "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+      "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
       "review": {
         "status": "pending",
         "at": null,
@@ -576,7 +576,7 @@ window.STORY = {
         {
           "key": "decision",
           "label": "Apply policy",
-          "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
         {
           "key": "draft",
@@ -627,9 +627,9 @@ window.STORY = {
           {
             "id": "BILL-1042",
             "kind": "billing_fact",
-            "title": "Payment ledger · INV-DEMO-1042",
-            "source": "Synthetic billing ledger / INV-DEMO-1042",
-            "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+            "title": "Payment ledger · INV-1042",
+            "source": "Billing ledger / INV-1042",
+            "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
           }
         ],
         "recommendation": {
@@ -643,9 +643,9 @@ window.STORY = {
           "outcome": "suggested_action",
           "risk": "low",
           "action": "Summarize the verified payment findings",
-          "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
-        "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+        "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
         "review": {
           "status": "pending",
           "at": null,
@@ -666,7 +666,7 @@ window.STORY = {
           {
             "key": "decision",
             "label": "Apply policy",
-            "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+            "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
           },
           {
             "key": "draft",
@@ -709,9 +709,9 @@ window.STORY = {
           {
             "id": "BILL-1042",
             "kind": "billing_fact",
-            "title": "Payment ledger · INV-DEMO-1042",
-            "source": "Synthetic billing ledger / INV-DEMO-1042",
-            "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+            "title": "Payment ledger · INV-1042",
+            "source": "Billing ledger / INV-1042",
+            "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
           }
         ],
         "recommendation": {
@@ -724,9 +724,9 @@ window.STORY = {
           "outcome": "suggested_action",
           "risk": "low",
           "action": "Verify the pending authorization",
-          "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
-        "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+        "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
         "review": {
           "status": "pending",
           "at": null,
@@ -747,7 +747,7 @@ window.STORY = {
           {
             "key": "decision",
             "label": "Apply policy",
-            "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+            "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
           },
           {
             "key": "draft",
@@ -790,9 +790,9 @@ window.STORY = {
           {
             "id": "BILL-1042",
             "kind": "billing_fact",
-            "title": "Payment ledger · INV-DEMO-1042",
-            "source": "Synthetic billing ledger / INV-DEMO-1042",
-            "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+            "title": "Payment ledger · INV-1042",
+            "source": "Billing ledger / INV-1042",
+            "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
           }
         ],
         "recommendation": {
@@ -805,9 +805,9 @@ window.STORY = {
           "outcome": "suggested_action",
           "risk": "low",
           "action": "Explain the pending authorization",
-          "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
-        "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+        "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
         "review": {
           "status": "pending",
           "at": null,
@@ -828,7 +828,7 @@ window.STORY = {
           {
             "key": "decision",
             "label": "Apply policy",
-            "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+            "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
           },
           {
             "key": "draft",
@@ -871,9 +871,9 @@ window.STORY = {
           {
             "id": "BILL-1042",
             "kind": "billing_fact",
-            "title": "Payment ledger · INV-DEMO-1042",
-            "source": "Synthetic billing ledger / INV-DEMO-1042",
-            "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+            "title": "Payment ledger · INV-1042",
+            "source": "Billing ledger / INV-1042",
+            "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
           }
         ],
         "recommendation": {
@@ -886,9 +886,9 @@ window.STORY = {
           "outcome": "suggested_action",
           "risk": "low",
           "action": "Explain the pending authorization",
-          "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+          "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
         },
-        "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+        "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
         "review": {
           "status": "approved",
           "at": "2026-11-29T13:18:20.702Z",
@@ -909,7 +909,7 @@ window.STORY = {
           {
             "key": "decision",
             "label": "Apply policy",
-            "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+            "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
           },
           {
             "key": "draft",
@@ -936,7 +936,7 @@ window.STORY = {
         "statusReason": "Ticket was marked resolved.",
         "payload": {
           "action": "Explain the pending authorization",
-          "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice.",
+          "reason": "The ledger records one captured payment and one pending authorization for the same invoice.",
           "evidenceIds": [
             "POL-BILL-01",
             "BILL-1042"

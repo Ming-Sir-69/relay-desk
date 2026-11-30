@@ -18,7 +18,7 @@ Replay the same run under a stricter billing policy. The comparison shows which 
 
 Resolution archives open tasks. Reopening the case generates a recheck. Run snapshots retain the triggering event, evidence, recommendation and human decision. The audit connects the original request to the internal work performed. Retrying an identical approval preserves a single task.
 
-[Watch the 44-second product film](https://github.com/Ming-Sir-69/relay-desk/releases/download/v1.2.0/Relay-Desk-Edit-03.mp4) · [Workflow API](WORKFLOW-API.md) · [Model card](backend/model_assets/MODEL_CARD.md)
+[Watch the 46-second product film](https://github.com/Ming-Sir-69/relay-desk/releases/download/v1.2.1/Relay-Desk-08.mp4) · [Workflow API](WORKFLOW-API.md) · [Model card](backend/model_assets/MODEL_CARD.md)
 
 ## What this demonstrates
 
