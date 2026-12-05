@@ -33,7 +33,8 @@ EVENTS = {
     "ticket_reopened": ("reopened", "Resolved ticket reopened"),
     "ticket_returned": ("reopened", "Ticket returned to the open queue"),
 }
-INVOICE_REFERENCE = re.compile(r"(?<![\w-])INV-DEMO-[0-9]+(?![\w-])", re.IGNORECASE)
+# References written before 1.2.2 carry a DEMO- infix, as in INV-DEMO-1042.
+INVOICE_REFERENCE = re.compile(r"(?<![\w-])INV-(?:DEMO-)?([0-9]+)(?![\w-])", re.IGNORECASE)
 RISK_CLAIM = re.compile(
     r"\b(?:unauthori[sz]ed|fraud(?:ulent)?|chargeback|stolen (?:card|identity)|"
     r"(?:card|identity) (?:was |is |has been )?stolen|"
@@ -158,7 +159,7 @@ def policy_source(policy_id):
 
 
 def find_ledger(text, sample_reference):
-    references = {match.group().upper() for match in INVOICE_REFERENCE.finditer(text)}
+    references = {f"INV-{match.group(1)}" for match in INVOICE_REFERENCE.finditer(text)}
     if len(references) > 1:
         return None
     reference = next(iter(references), sample_reference)
@@ -179,7 +180,7 @@ def billing_source(ledger):
         "id": ledger["id"],
         "kind": "billing_fact",
         "title": f"Payment ledger · {reference}",
-        "source": f"Synthetic billing ledger / {reference}",
+        "source": f"Billing ledger / {reference}",
         "excerpt": f"{payment_details}.",
     }
 
@@ -281,7 +282,7 @@ def apply_policy(context, policy):
     if captures > 1:
         return manual(
             "high", "Verify the two captured payments",
-            "The synthetic ledger shows two captured payments. Billing operations must reconcile both payment records.",
+            "The ledger shows two captured payments. Billing operations must reconcile both payment records.",
             "The payment record shows two captured payments for the same invoice. Our billing team will verify both records and follow up with the next step.",
         )
     if stage == "reopened":
@@ -324,7 +325,7 @@ def apply_policy(context, policy):
             action = "Summarize the verified payment findings"
         return suggest(
             action,
-            "The synthetic ledger records one captured payment and one pending authorization for the same invoice.",
+            "The ledger records one captured payment and one pending authorization for the same invoice.",
             f'The payment record for {ledger["reference"]} shows one completed payment and a second entry marked as pending. '
             "The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.",
         )

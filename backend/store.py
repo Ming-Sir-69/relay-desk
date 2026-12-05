@@ -68,7 +68,7 @@ SAMPLE_BILLING_TICKET = next(sample for sample in SAMPLE_TICKETS if sample[0] ==
 
 def sample_reference(ticket_id, ticket):
     if (ticket_id, ticket["title"], ticket["customer"], ticket["message"]) == SAMPLE_BILLING_TICKET:
-        return "INV-DEMO-1042"
+        return "INV-1042"
     return None
 
 

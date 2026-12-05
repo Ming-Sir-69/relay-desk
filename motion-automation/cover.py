@@ -14,7 +14,10 @@ def font(sz,heavy=False):
     return ImageFont.truetype('/System/Library/Fonts/Avenir Next.ttc',sz,index=0 if heavy else 5)
 def txt(x,y,s,sz,heavy=False,fill=ink):
     d.text((x,y),s,font=font(sz,heavy),fill=fill,anchor='lm')
-txt(45,50,'Relay',42,True);d.rounded_rectangle((152,21,258,78),6,fill=ink);txt(160,49,'Desk',39,True,white)
+txt(45,50,'Relay',42,True)
+pill=d.textbbox((45,50),'Relay',font=font(42,True),anchor='lm')[2]+10
+desk=d.textbbox((0,49),'Desk',font=font(39,True),anchor='lm')
+d.rounded_rectangle((pill,21,pill+16+desk[2]-desk[0],78),6,fill=ink);txt(pill+8-desk[0],49,'Desk',39,True,white)
 txt(734,49,'SUPPORT OPERATIONS',20,True)
 d.line((45,106,955,106),fill=ink,width=3)
 txt(46,179,'A BILLING CASE',21,True)

@@ -33,7 +33,7 @@ try{
  const wf=page.getByTestId('workflow');
  const initial=await read();
  assert.match(await wf.innerText(),/pending authorization/i);
- assert.match(await wf.innerText(),/INV-DEMO-1042/);
+ assert.match(await wf.innerText(),/INV-1042/);
  if(output){
   await wf.scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(output,'desktop.png')});
@@ -69,7 +69,7 @@ try{
  await page.getByTestId('ticket-status').selectOption({label:'Open'});
  await page.waitForFunction(()=>document.querySelector('[data-testid="workflow-tasks"]')?.textContent.toLowerCase().includes('recheck'));
  const reopened=await read();assert.ok(reopened.tasks.some(k=>k.kind==='recheck'&&k.status==='open'));
- const t=await (await fetch(base+'/api/tickets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'Two card charges on my bill',customer:'Avery',message:'My statement shows two posted charges for invoice INV-DEMO-1043.'})})).json();
+ const t=await (await fetch(base+'/api/tickets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'Two card charges on my bill',customer:'Avery',message:'My statement shows two posted charges for invoice INV-1043.'})})).json();
  await inspect(page,t.ticket.id);
  assert.match(await page.getByTestId('workflow').innerText(),/two captured|two completed|two settled/i);
  await page.getByTestId('workflow-review-reject').click();

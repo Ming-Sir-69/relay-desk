@@ -133,7 +133,7 @@ try {
   const uniqueTitle = 'Browser verification request';
   await page.getByTestId('create-title').fill(uniqueTitle);
   await page.getByTestId('create-customer').fill('Test Customer');
-  await page.getByTestId('create-message').fill('Please review this synthetic request.');
+  await page.getByTestId('create-message').fill('Please review this request.');
   const createdResponse = page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/api/tickets'));
   await page.getByTestId('create-submit').click();
   const response = await createdResponse;

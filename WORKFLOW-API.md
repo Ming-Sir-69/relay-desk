@@ -42,9 +42,9 @@ The existing ticket object, statuses, owner choices, activity log, and version s
     {
       "id": "BILL-1042",
       "kind": "billing_fact",
-      "title": "Payment ledger · INV-DEMO-1042",
-      "source": "Synthetic billing ledger / INV-DEMO-1042",
-      "excerpt": "PAY-DEMO-1042-A captured (USD 49.00), PAY-DEMO-1042-B pending (USD 49.00)."
+      "title": "Payment ledger · INV-1042",
+      "source": "Billing ledger / INV-1042",
+      "excerpt": "PAY-1042-A captured (USD 49.00), PAY-1042-B pending (USD 49.00)."
     }
   ],
   "recommendation": {
@@ -57,9 +57,9 @@ The existing ticket object, statuses, owner choices, activity log, and version s
     "outcome": "suggested_action",
     "risk": "low",
     "action": "Explain the pending authorization",
-    "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+    "reason": "The ledger records one captured payment and one pending authorization for the same invoice."
   },
-  "draft": "Hi,\n\nThe payment record for INV-DEMO-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
+  "draft": "Hi,\n\nThe payment record for INV-1042 shows one completed payment and a second entry marked as pending. The second entry is a pending authorization. If it later appears as a completed charge, please contact us so we can check it again.\n\nThanks,\nSupport",
   "review": {
     "status": "pending",
     "at": null,
@@ -80,7 +80,7 @@ The existing ticket object, statuses, owner choices, activity log, and version s
     {
       "key": "decision",
       "label": "Apply policy",
-      "summary": "The synthetic ledger records one captured payment and one pending authorization for the same invoice."
+      "summary": "The ledger records one captured payment and one pending authorization for the same invoice."
     },
     {
       "key": "draft",
@@ -102,8 +102,8 @@ The existing ticket object, statuses, owner choices, activity log, and version s
 - Evidence kinds are `policy` and `billing_fact`. Sources refer to versioned, local synthetic data. The draft is an English template produced from workflow facts.
 - Recommendation outcome is `suggested_action` or `human_review`. Risk is `low`, `medium`, or `high`. Queue is a recommendation for internal handling. Recommended owner is an existing ticket owner or null.
 - The risk gate uses a finite set of English patterns for reports of payment disputes, unauthorized payments, lost or misused cards, fraud, and compromised accounts. It can miss other wording. A matching report or a question about a particular account can trigger specialist review to verify what happened.
-- A review decision must be `approved` or `rejected`. The optional note is trimmed and limited to 500 characters. A saved review sets `at` and the local demo reviewer `actor`, and is attached to the decision run. Review applies only to the latest sequence at the given ticket version. An exact retry for the current run returns the existing review. A conflicting second review or a stale target returns `409`. The operator can continue to use the original ticket lifecycle.
-- Acceptance is a record of the operator's decision. Draft delivery, account changes and payment actions are outside this demo.
+- A review decision must be `approved` or `rejected`. The optional note is trimmed and limited to 500 characters. A saved review sets `at` and the `actor` `Local operator`, and is attached to the decision run. Review applies only to the latest sequence at the given ticket version. An exact retry for the current run returns the existing review. A conflicting second review or a stale target returns `409`. The operator can continue to use the original ticket lifecycle.
+- Acceptance is a record of the operator's decision. Draft delivery, account changes and payment actions are outside this app.
 
 ### Internal tasks
 
@@ -121,7 +121,7 @@ The existing ticket object, statuses, owner choices, activity log, and version s
   "statusReason": "Operator approved the recommendation.",
   "payload": {
     "action": "Explain the pending authorization",
-    "reason": "The synthetic ledger records one captured payment and one pending authorization for the same invoice.",
+    "reason": "The ledger records one captured payment and one pending authorization for the same invoice.",
     "evidenceIds": ["POL-BILL-01", "BILL-1042"],
     "note": "Verified the payment record."
   }
@@ -139,6 +139,6 @@ The existing ticket object, statuses, owner choices, activity log, and version s
 
 - `baselinePolicy` is `standard`. The available shadow policy `strict_billing_review` requires manual verification for all billing requests, including rows that have sufficient evidence under the standard policy.
 - `baseline` and `candidate` each contain `recommendation` and `draft`. `changes` lists changed keys from `outcome`, `action`, `queue`, `owner`, `reason`, `risk`, and `draft`. `summary` is an English description of the comparison.
-- The shadow policy reuses the recorded run's classifier result and evidence. The response has no write side effect. Operating on `TK-1042` from a fresh database demonstrates a change from `suggested_action` to `human_review`. A new fictional billing ticket can use the reference `INV-DEMO-1042` in its title or message to retrieve the same synthetic payment record.
+- The shadow policy reuses the recorded run's classifier result and evidence. The response has no write side effect. Operating on `TK-1042` from a fresh database demonstrates a change from `suggested_action` to `human_review`. A new billing ticket can use the reference `INV-1042` in its title or message to retrieve the same payment record.
 
 A missing ticket returns `404`. Invalid review input or an unsupported policy returns `400`.

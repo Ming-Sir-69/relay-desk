@@ -4,7 +4,7 @@ A local support desk that turns a ticket into a reviewable decision. Relay Desk 
 
 ![Relay Desk billing review on desktop](evidence/automation/desktop.png)
 
-[Watch the 46-second portfolio film](https://github.com/Ming-Sir-69/relay-desk/releases/download/v1.2.1/Relay-Desk-08.mp4) · [Read the case study](CASE-STUDY.md) · [View the mobile interface](evidence/automation/mobile.png)
+[Watch the 46-second product film](https://github.com/Ming-Sir-69/relay-desk/releases/download/v1.2.1/Relay-Desk-08.mp4) · [Read the case study](CASE-STUDY.md) · [View the mobile interface](evidence/automation/mobile.png)
 
 ## Run locally
 
@@ -16,7 +16,7 @@ mkdir -p .runtime
 python3 -m backend.server --port 8361 --db .runtime/relay.sqlite3
 ```
 
-Open `http://127.0.0.1:8361`. The server binds to loopback. An empty database is seeded with five fictional cases. Existing version-one databases are upgraded on startup. To rehearse a clean demo, choose a fresh database filename.
+Open `http://127.0.0.1:8361`. The server binds to loopback. An empty database is seeded with five fictional cases. Existing version-one databases are upgraded on startup. Stored decision records keep the wording they were created with. To start from a clean state, choose a fresh database filename.
 
 ## Try the decision workflow
 
@@ -25,7 +25,7 @@ Open `http://127.0.0.1:8361`. The server binds to loopback. An empty database is
 3. Select **Compare policy**. The strict billing policy routes the same evidence to mandatory manual verification. Inspect the changed fields, then return to the live case. The simulation has no write side effects.
 4. Assign the ticket, start the investigation and resolve it. Inspect the sequence history and archived task. Reopen it to trigger a fresh review task.
 
-For a second path, create an English billing ticket referencing `INV-DEMO-1043`. Its synthetic ledger has two captured payments, so the standard policy calls for human verification. An unknown invoice, competing topics, and a reported stolen card exercise different fallback paths.
+For a second path, create an English billing ticket referencing `INV-1043`. Its ledger has two captured payments, so the standard policy calls for human verification. An unknown invoice, competing topics, and a reported stolen card exercise different fallback paths.
 
 | Trigger | Work performed locally | Inspectable output |
 |---|---|---|
@@ -50,7 +50,7 @@ python3 -m backend.model_assets.evaluate
 (cd verification && npm ci && npm test && node workflow-browser.mjs)
 ```
 
-Browser tests launch a private server and temporary SQLite database. On macOS they use installed Google Chrome. Elsewhere, set `CHROME_BIN` to a compatible Chromium executable. This demonstration runs as a single local operator. A hosted multi-user deployment would additionally need authentication, tenant isolation, operations monitoring and evaluation against representative data.
+Browser tests launch a private server and temporary SQLite database. On macOS they use installed Google Chrome. Elsewhere, set `CHROME_BIN` to a compatible Chromium executable. The app runs as a single local operator. A hosted multi-user deployment would additionally need authentication, tenant isolation, operations monitoring and evaluation against representative data.
 
 ## License and credits
 

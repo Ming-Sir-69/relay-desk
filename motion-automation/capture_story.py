@@ -67,7 +67,7 @@ def collect():
             reopened=wf()
             assert reopened['latest']['event']=='ticket_reopened'
             new=request('POST','',{'title':'I was billed twice','customer':'Sam',
-                'message':'I see two charges on my invoice. Please check INV-DEMO-1042.'})['ticket']
+                'message':'I see two charges on my invoice. Please check INV-1042.'})['ticket']
             newWorkflow=request('GET','/'+new['id']+'/workflow')['workflow']
             assert newWorkflow['latest']['event']=='ticket_created'
             rejected=request('POST','/'+new['id']+'/workflow/review',{'ticketVersion':new['version'],
@@ -85,9 +85,5 @@ def collect():
 if __name__=='__main__':
     data=collect()
     output=Path(__file__).with_name('story-data.js')
-    display = json.dumps(data, indent=2, ensure_ascii=False)
-    for original, label in [('Synthetic billing ledger', 'Billing ledger'), ('The synthetic ledger', 'The ledger'),
-                            ('INV-DEMO-', 'INV-'), ('PAY-DEMO-', 'PAY-')]:
-        display = display.replace(original, label)
-    output.write_text('window.STORY = '+display+';\n')
+    output.write_text('window.STORY = '+json.dumps(data, indent=2, ensure_ascii=False)+';\n')
     print('PASS automatic intake, evidence, review/retry, policy comparison, lifecycle, rejection, stale review, restart')

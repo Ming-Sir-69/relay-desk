@@ -87,7 +87,7 @@ class WorkflowTests(unittest.TestCase):
         resolved = self.workflow("/api/tickets/TK-1036")["latest"]
         self.assertEqual((resolved["event"], resolved["stage"]), ("ticket_backfilled", "closure"))
 
-        path, ticket = self.create(message=BILLING_MESSAGE + " Invoice INV-DEMO-1042.")
+        path, ticket = self.create(message=BILLING_MESSAGE + " Invoice INV-1042.")
         run = self.workflow(path)["latest"]
         self.assertEqual((run["sequence"], run["ticketVersion"], run["event"]), (1, 1, "ticket_created"))
         self.assertEqual(run["recommendation"]["outcome"], "suggested_action")
@@ -96,12 +96,17 @@ class WorkflowTests(unittest.TestCase):
         self.assertIsNone(ticket["owner"])
         self.assertEqual(ticket["status"], "Open")
 
+        legacy_path, _ = self.create(message=BILLING_MESSAGE + " Invoice INV-DEMO-1042.")
+        legacy_run = self.workflow(legacy_path)["latest"]
+        self.assertEqual(legacy_run["recommendation"]["outcome"], "suggested_action")
+        self.assertEqual(legacy_run["draft"], latest["draft"])
+
     def test_evidence_and_risk_gates_treat_reports_as_claims(self):
         cases = [
             (BILLING_MESSAGE, "medium", "Verify the invoice and payment record", {"policy"}),
-            (BILLING_MESSAGE + " INV-DEMO-1042 and INV-DEMO-1043", "medium",
+            (BILLING_MESSAGE + " INV-1042 and INV-1043", "medium",
              "Verify the invoice and payment record", {"policy"}),
-            (BILLING_MESSAGE + " INV-DEMO-1043", "high",
+            (BILLING_MESSAGE + " INV-1043", "high",
              "Verify the two captured payments", {"policy", "billing_fact"}),
             (BILLING_MESSAGE + " The charge is unauthorized.", "high", "Escalate the risk report", {"policy"}),
         ]
@@ -134,7 +139,7 @@ class WorkflowTests(unittest.TestCase):
         )
         for report in reports:
             with self.subTest(report=report):
-                path, _ = self.create(message=f"{BILLING_MESSAGE} INV-DEMO-1042. {report}")
+                path, _ = self.create(message=f"{BILLING_MESSAGE} INV-1042. {report}")
                 run = self.workflow(path)["latest"]
                 decision = run["recommendation"]
                 self.assertEqual(
@@ -161,7 +166,7 @@ class WorkflowTests(unittest.TestCase):
         )
         for inquiry in inquiries:
             with self.subTest(inquiry=inquiry):
-                path, _ = self.create(message=f"{BILLING_MESSAGE} INV-DEMO-1042. {inquiry}")
+                path, _ = self.create(message=f"{BILLING_MESSAGE} INV-1042. {inquiry}")
                 run = self.workflow(path)["latest"]
                 decision = run["recommendation"]
                 self.assertEqual(
@@ -172,7 +177,7 @@ class WorkflowTests(unittest.TestCase):
                 self.assertIn("pending authorization", run["draft"])
 
     def test_specific_account_security_question_prompts_verification(self):
-        path, _ = self.create(message=f"{BILLING_MESSAGE} INV-DEMO-1042. Was my account compromised?")
+        path, _ = self.create(message=f"{BILLING_MESSAGE} INV-1042. Was my account compromised?")
         run = self.workflow(path)["latest"]
         self.assertEqual(run["recommendation"]["outcome"], "human_review")
         self.assertIn("POL-RISK-01", run["recommendation"]["evidenceIds"])

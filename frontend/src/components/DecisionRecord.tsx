@@ -118,7 +118,7 @@ const policyName = (policy: string) =>
 const eventName = (run: DecisionRun) => EVENT_LABEL[run.event] ?? run.detail ?? run.event;
 const stageName = (run: DecisionRun) => STAGE_LABEL[run.stage] ?? run.stage;
 const matchScore = (value: number) => Math.round(Math.max(0, Math.min(1, value)) * 100);
-const SCORE_NOTE = 'Uncalibrated evidence score from a local model trained on synthetic tickets. Not a probability or accuracy.';
+const SCORE_NOTE = 'Uncalibrated evidence score from the local text model. Not a probability or accuracy.';
 
 function RiskMark({ risk }: { risk: Risk }) {
   return <span className={`risk risk--${risk}`}><span className="risk__bar" aria-hidden="true" />{risk[0].toUpperCase() + risk.slice(1)} risk</span>;
@@ -379,7 +379,7 @@ export function DecisionRecord({ ticket, open, onToggle, onTicketStale, onReview
         {open && run && (
           <>
             <p className="decision__legend">
-              <span><span className="source source--model">Model</span> synthetic local classifier</span>
+              <span><span className="source source--model">Model</span> local text classifier</span>
               <span><span className="source source--rules">Rules</span> evidence, risk route and reply template</span>
               <span><span className="source source--human">Human</span> your decision</span>
             </p>
